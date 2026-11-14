@@ -13,6 +13,7 @@ Reusable skills for [Claude Code](https://claude.com/claude-code). Each skill li
 | [`prototyping-typeface-from-prd`](skills/prototyping-typeface-from-prd) | Designs a typeface from a brief: a 22-section font PRD with numeric metrics, sample glyphs as stroke skeletons on a 1000 UPM grid, proof sheets reviewed at every weight, a specimen page, and OTF/WOFF prototypes with an editable type tester. |
 | [`cutout-type-posters`](skills/cutout-type-posters) | Turns one photo of a person into premium 4:5 Instagram posts: on-device subject cutout (Apple Vision), clean grade, bold uppercase type fitted to exact widths, four proven templates (stepped strips, colour block, Swiss grid, number balloon), a 100-style catalogue, batch workflow for many variations, and headless-Chrome 2160×2700 renders with contact sheets. macOS. |
 | [`unexpected-accent-palette`](skills/unexpected-accent-palette) | Turns a two-colour base pair into a memorable palette with one hue-distant, high-chroma accent: OKLCH hue/chroma checks, ranked accent suggestions, light/dark tokens with computed WCAG contrast, a side-by-side HTML preview, and accent-area measurement on screenshots. |
+| [`dpdp-website-checklist`](skills/dpdp-website-checklist) | Audits a website against India's DPDP Act 2023 and DPDP Rules 2025: a 40-item evidence-backed checklist (notice, consent and trackers, rights, children, security and breach, retention, transfers), a dependency-free scanner for public pages, a report gate with tests, and notice/consent/rights templates. Compliance aid, not legal advice. |
 
 ## Install
 
@@ -146,6 +147,24 @@ which measures how much of a screenshot the accent covers. The skill keeps your 
 pair, proposes exactly one accent hue, and reports contrast computed by its script,
 never estimated. Run its tests with
 `python3 skills/unexpected-accent-palette/scripts/test_accent.py`.
+
+For an India data-protection (DPDP) website audit:
+
+```bash
+./install.sh dpdp-website-checklist
+```
+
+Then ask, for example:
+
+```text
+/dpdp-website-checklist Audit https://example.com and its signup page against the
+DPDP Act. Check cookies before and after consent, then give me the failures and fixes.
+```
+
+Requires Node 18+ (no npm dependencies). The scanner reads static HTML and response
+headers; JavaScript-set cookies, consent records, retention and breach plans need a
+browser, the codebase or the owner and are reported as unmeasured until checked. Run
+its tests with `node --test skills/dpdp-website-checklist/scripts/scan.test.mjs`.
 
 For the travel skill:
 
