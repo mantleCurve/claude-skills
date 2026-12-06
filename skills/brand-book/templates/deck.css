@@ -1,0 +1,28 @@
+/* Page template for every brand-book page (1920 x 1080). build.py fills the {{...}} values.
+   Title top left (two lines), page counter "NN / total", body copy bottom left (470 px column),
+   footer under it, visual panel on the right (x 640-1856, y 64-1016 = 1216 x 952). */
+{{FONTFACES}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+body{font-family:{{SANS}};color:{{PRIMARY_TEXT}};-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1920px;height:1080px;background:#fff;overflow:hidden}
+.title{position:absolute;left:64px;top:64px;width:560px;font-family:{{DISPLAY}};font-size:64px;font-weight:500;line-height:.95;letter-spacing:-.01em;color:{{PRIMARY_TEXT}}}
+.idx{position:absolute;left:64px;top:208px;font:400 15px {{MONO}};color:#8a8fa3;letter-spacing:.04em}
+.body{position:absolute;left:64px;bottom:112px;width:470px;font-size:15px;line-height:1.45;color:#555}
+.body p+p{margin-top:.8em}
+.body b{font-weight:500;color:{{PRIMARY_TEXT}}}
+.body .todo{color:#c00;font-weight:700}
+.mono{font-family:{{MONO}}}
+.foot{position:absolute;left:64px;bottom:64px;width:470px;display:flex;justify-content:space-between;font-size:13px;color:#555}
+.panel{position:absolute;left:640px;top:64px;width:1216px;height:952px}
+.tile{position:absolute;overflow:hidden}
+.cap{position:absolute;left:24px;bottom:20px;font:400 14px {{MONO}};letter-spacing:.03em}
+.lbl{position:absolute;left:12px;bottom:12px;background:#fff;color:{{PRIMARY_TEXT}};font:400 13px {{MONO}};padding:3px 8px;letter-spacing:.02em}
+.hair{box-shadow:inset 0 0 0 1px #E3E5EC}
+img.fit{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wm{font-family:{{WM_FAMILY}};font-weight:{{WM_WEIGHT}};letter-spacing:{{WM_TRACKING}};white-space:nowrap}.wm .dot{color:{{ACCENT}}}
+.x{position:absolute;right:10px;top:10px;width:30px;height:30px}
+.dont{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:#fff;color:{{PRIMARY_TEXT}};font-size:13px;border-top:1px solid #E3E5EC}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;font-weight:500;border-bottom:2px solid {{PRIMARY_TEXT}};padding:6px 10px 6px 0}
+table.t td{border-bottom:1px solid #D5D8E2;padding:6px 10px 6px 0;vertical-align:top}

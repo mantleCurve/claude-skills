@@ -13,6 +13,7 @@ Reusable skills for [Claude Code](https://claude.com/claude-code). Each skill li
 | [`prototyping-typeface-from-prd`](skills/prototyping-typeface-from-prd) | Designs a typeface from a brief: a 22-section font PRD with numeric metrics, sample glyphs as stroke skeletons on a 1000 UPM grid, proof sheets reviewed at every weight, a specimen page, and OTF/WOFF prototypes with an editable type tester. |
 | [`cutout-type-posters`](skills/cutout-type-posters) | Turns one photo of a person into premium 4:5 Instagram posts: on-device subject cutout (Apple Vision), clean grade, bold uppercase type fitted to exact widths, four proven templates (stepped strips, colour block, Swiss grid, number balloon), a 100-style catalogue, batch workflow for many variations, and headless-Chrome 2160×2700 renders with contact sheets. macOS. |
 | [`unexpected-accent-palette`](skills/unexpected-accent-palette) | Turns a two-colour base pair into a memorable palette with one hue-distant, high-chroma accent: OKLCH hue/chroma checks, ranked accent suggestions, light/dark tokens with computed WCAG contrast, a side-by-side HTML preview, and accent-area measurement on screenshots. |
+| [`brand-book`](skills/brand-book) | Turns any logo SVG plus name, colours and fonts into a full brand book PDF (9, ~25 or 44 pages): logo rules and misuse, colour and type, a digital design system generated from the brand colours with computed contrast, print collateral, apparel, accessories, packaging, signage and interiors. Photos composite the exact master logo into magenta placeholders; a verification gate checks every logo against the master. |
 
 ## Install
 
@@ -60,6 +61,14 @@ The skill drives a few tools from inside Claude Code:
 - `ffmpeg` for grading, masks and JPEG export (no `drawtext` needed)
 - Google Chrome (headless) for rendering; override the path with `$CHROME`
 - Network access: Google Fonts
+
+### Requirements for `brand-book`
+
+- Python 3.9+ and [uv](https://docs.astral.sh/uv/) (`uv run --with opencv-python-headless --with numpy`, `--with playwright --with pypdf`)
+- `rsvg-convert` (librsvg) and ImageMagick 7 (`magick`)
+- Google Chrome or Chromium, headless (override the path with `$CHROME`)
+- fontTools (optional) and open-licence font files for the brand typefaces
+- Codex CLI, signed in (optional, only to generate photo scenes)
 
 ## Use
 

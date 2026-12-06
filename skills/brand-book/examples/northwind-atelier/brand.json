@@ -1,0 +1,32 @@
+{
+ "_doc": "Fictional example brand. Only name, colours, logo.mark and fonts are required; everything else is optional. Paths are relative to this file.",
+ "name": "Northwind Atelier",
+ "edition": "2027",
+ "domain": "northwind-atelier.example",
+ "email": "studio@northwind-atelier.example",
+ "wordmark": {"text": "Northwind.", "accent": ".", "weight": 500, "tracking": "0.01em"},
+ "colours": [
+  {"name": "Pine", "hex": "#1F3B33", "role": "Primary. Logo, headings, large fields.", "share": 55},
+  {"name": "Ember", "hex": "#D9572B", "role": "Accent. The dot and small highlights only.", "share": 5},
+  {"name": "Paper", "hex": "#FFFFFF", "role": "Base. Backgrounds and reversed logo.", "share": 25},
+  {"name": "Fog", "hex": "#EEF0EC", "role": "Neutral. Quiet backgrounds and tiles.", "share": 15}
+ ],
+ "roles": {"primary": "Pine", "accent": "Ember", "light": "Paper", "neutral": "Fog", "on_dark": "#EEF0EC", "ink": "#151917"},
+ "fonts": {
+  "sans": {"family": "Work Sans", "licence": "SIL Open Font Licence 1.1",
+           "files": {"300": "fonts/WorkSans-Light.ttf", "400": "fonts/WorkSans-Regular.ttf", "500": "fonts/WorkSans-Medium.ttf", "700": "fonts/WorkSans-Bold.ttf"}},
+  "mono": {"family": "IBM Plex Mono", "licence": "SIL Open Font Licence 1.1", "files": {"400": "fonts/IBMPlexMono-Regular.ttf"}}
+ },
+ "logo": {"mark": "logo/northwind-mark.svg"},
+ "clear_space": {"x": 20, "x_label": "the stroke width of the N", "multiple": 2,
+                 "guides": [{"y": 50, "label": "cap line"}, {"y": 150, "label": "baseline"}]},
+ "pattern": {"motif_px": 56, "gap": 1.9},
+ "watermark": {"width": 0.58, "opacity": 0.05, "corner_opacity": 0.30, "photo": "scene:wm-photo"},
+ "ui": {"radius": 6},
+ "scope": "full",
+ "out": "brand-book",
+ "copy": "copy.json",
+ "placements": "placements.json",
+ "scenes": "scenes.json",
+ "scenes_dir": "scenes"
+}

@@ -1,0 +1,235 @@
+{
+ "_doc": "Prompts for gen_scenes.py. {primary} {accent} {light} {neutral} become the brand HEX values. Logo surfaces are flat pure magenta (#FF00FF) placeholders; never ask for the logo or any lettering.",
+ "rule": "Photorealistic premium product photograph, calm and modern, colour palette of deep {primary}, white and light grey with only tiny {accent} accents. IMPORTANT: every surface that will later carry the logo is a perfectly flat, solid, evenly lit pure magenta (#FF00FF) shape with crisp edges, no texture, no shading, no gradient on it. There is no text, no logo, no lettering, no letters, no numbers, no symbols, no icons and no writing anywhere in the image; all paper, screens and signs are blank.",
+ "scenes": {
+  "signage": {
+   "size": "1536x1024",
+   "prompt": "Eye-level photograph of the street front of a small modern design studio. Left half: a deep {primary} painted facade with a large clean glass shop window and a glass door, warm soft light inside showing a minimal white interior. Right half: a smooth white rendered wall. Mounted flat on that white wall, beside the door at head height, is one single square sign panel, roughly 90 cm by 90 cm, which is a flat solid pure magenta (#FF00FF) square seen almost straight on, slightly from the left. A small {accent} door handle. Clean grey pavement, a potted olive tree, soft overcast daylight, 35 mm lens. Only one magenta shape in the whole image."
+  },
+  "stationery": {
+   "size": "1536x1024",
+   "prompt": "Top-down flat-lay photograph on a smooth light {neutral} paper backdrop with soft natural shadows, items neatly arranged with generous space between them. Items: (1) a blank white portrait A4 letterhead sheet with one small flat solid pure magenta (#FF00FF) square in its top-left corner, the rest of the sheet completely blank; (2) a blank white long DL envelope with one small flat solid magenta square at its top-left; (3) a business card that is entirely flat solid magenta on its whole face (the card front); (4) a second business card, plain white, with one small flat solid magenta square in its centre (the card back); (5) a plain white rectangular ID badge on a deep {primary} lanyard, with one flat solid magenta square in the upper half of the badge; (6) a slim {accent} pen. Nothing overlaps any magenta shape."
+  },
+  "mock-app": {
+   "size": "1024x1536",
+   "prompt": "Close-up photograph of a hand holding a modern black smartphone in front of a softly blurred light grey studio background. The phone screen shows a plain solid deep {primary} wallpaper with exactly one large app icon in the middle of the screen: a rounded-square app icon that is flat solid pure magenta (#FF00FF). No other icons, no dock, no status bar, no clock, no widgets."
+  },
+  "mock-notebook": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a closed A5 hardcover notebook with a deep {primary} linen cover lying on a pale oak desk, shot from slightly above, with a thin {accent} elastic closure band running vertically down the right edge of the cover. In the centre of the cover is one flat solid pure magenta (#FF00FF) square, about a third of the cover width. Soft window light."
+  },
+  "mock-tote": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a natural off-white cotton canvas tote bag hanging flat from a simple wooden peg against a light {neutral} wall, front view, the bag hanging straight and smooth. On the centre of the bag front is one large flat solid pure magenta (#FF00FF) square printed area, about half the bag width. Deep {primary} handles. Soft daylight."
+  },
+  "mock-mug": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a plain white ceramic coffee mug standing on a deep {primary} table top against a light grey wall, handle on the right, viewed straight on from the front at eye level. On the front of the mug, facing the camera, is one flat solid pure magenta (#FF00FF) square printed area, about 45 percent of the mug height. Soft studio light, gentle steam is not needed."
+  },
+  "mock-sticker": {
+   "size": "1024x1536",
+   "prompt": "Photograph from above of a closed silver aluminium laptop lying on a light grey desk, the lid facing up and filling most of the frame. On the lid, off-centre toward the lower left, is one square vinyl sticker with slightly rounded corners that is flat solid pure magenta (#FF00FF). The laptop lid itself is completely plain, no brand mark. A {accent} pencil lies beside the laptop. Soft daylight."
+  },
+  "mock-apparel": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a deep {primary} crew-neck cotton t-shirt hanging on a light wooden hanger against a plain white wall, front view, smooth and lightly pressed. On the left chest of the t-shirt is one flat solid pure magenta (#FF00FF) square printed patch, about a fifth of the chest width. Soft daylight, minimal."
+  },
+  "tee-white-flat": {
+   "size": "1024x1536",
+   "prompt": "Top-down flat-lay photograph of a neatly folded plain white cotton crew-neck t-shirt on a light oak table, soft window light from the left, a sprig of eucalyptus beside it. On the wearer's left chest (viewer's right side of the folded front) is one small flat solid pure magenta (#FF00FF) square printed patch, about 8 percent of the shirt width. Fabric texture visible, gentle folds."
+  },
+  "tee-dark-worn": {
+   "size": "1024x1536",
+   "prompt": "Lifestyle photograph of a person wearing a deep {primary} crew-neck cotton t-shirt, standing in a bright minimal white studio, framed from the lower chin down to the waist (no face visible), arms relaxed, slight three-quarter angle. On the wearer's left chest is one small flat solid pure magenta (#FF00FF) square printed patch, about 10 percent of the chest width, following the angle of the chest. Natural fabric folds, soft daylight."
+  },
+  "tee-back": {
+   "size": "1024x1536",
+   "prompt": "Photograph of the BACK of a deep {primary} crew-neck t-shirt hanging on a light wooden hanger against a warm white plaster wall, seen from behind, straight on. Across the upper back, centred below the collar, is one large flat solid pure magenta (#FF00FF) square printed area, about 40 percent of the back width. Soft daylight, subtle fabric texture."
+  },
+  "tee-sleeve": {
+   "size": "1536x1024",
+   "prompt": "Close-up detail photograph of the short sleeve and shoulder of a plain white cotton t-shirt worn by a person (no face, only shoulder and upper arm in frame), side view, against a soft light grey background. On the outside of the sleeve is one small flat solid pure magenta (#FF00FF) square printed patch, about a quarter of the sleeve width. Fine cotton knit texture visible, soft studio light."
+  },
+  "tee-white-worn": {
+   "size": "1024x1536",
+   "prompt": "Lifestyle photograph of a person wearing a plain white crew-neck t-shirt and {primary} trousers, leaning on a white table in a calm modern office with large windows, framed from the chin down to the hips (no face visible). On the wearer's left chest is one small flat solid pure magenta (#FF00FF) square printed patch, about 10 percent of the chest width. Soft natural light, shallow depth of field."
+  },
+  "sweat-dark": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a deep {primary} heavyweight cotton crewneck sweatshirt laid flat on a pale stone surface, slightly from above, sleeves folded neatly, ribbed cuffs and hem visible. On the wearer's left chest is one small flat solid pure magenta (#FF00FF) square patch, about 9 percent of the body width. Soft daylight, premium knit texture."
+  },
+  "sweat-closeup": {
+   "size": "1536x1024",
+   "prompt": "Macro close-up photograph of deep {primary} brushed cotton sweatshirt fabric, softly lit from the side so the knit texture shows, with one flat solid pure magenta (#FF00FF) square patch in the centre of the frame, about 30 percent of the frame height. Shallow depth of field at the edges."
+  },
+  "hoodie-grey": {
+   "size": "1024x1536",
+   "prompt": "Lifestyle photograph of a person wearing a light heather grey pullover hoodie with the hood down, standing on a quiet city street with blurred modern buildings, framed from the chin down to the waist (no face visible), front view. In the centre of the chest is one large flat solid pure magenta (#FF00FF) square printed area, about 35 percent of the chest width. Overcast daylight."
+  },
+  "jacket-zip": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a deep {primary} zip-up softshell jacket hanging on a black metal hanger against a light concrete wall, front view, zip closed. On the wearer's left chest is one small flat solid pure magenta (#FF00FF) square patch, about 9 percent of the jacket width. Soft daylight, premium outdoor apparel look."
+  },
+  "cap-front": {
+   "size": "1024x1024",
+   "prompt": "Product photograph of a deep {primary} six-panel cotton baseball cap, seen from the front and slightly from above, on a light grey seamless studio background. In the centre of the front panels is one flat solid pure magenta (#FF00FF) square patch, about 30 percent of the crown width. Soft studio light, visible twill texture."
+  },
+  "beanie": {
+   "size": "1024x1024",
+   "prompt": "Product photograph of a deep {primary} ribbed knit beanie with a folded cuff, on a light grey seamless studio background, front view. Sewn onto the front of the cuff is one small flat solid pure magenta (#FF00FF) square woven label, about 15 percent of the beanie width. Soft studio light, chunky knit texture."
+  },
+  "bottle": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a matte deep {primary} stainless steel water bottle with a brushed steel cap standing on a light oak desk beside a laptop edge and a plant, soft window light, eye level. On the front of the bottle body is one flat solid pure magenta (#FF00FF) square printed area, about 55 percent of the bottle width."
+  },
+  "pin": {
+   "size": "1024x1024",
+   "prompt": "Macro product photograph of one square hard-enamel lapel pin with polished silver metal edges lying on a {primary} felt surface, slightly angled. The face of the pin is one flat solid pure magenta (#FF00FF) square. A second pin backing clutch beside it. Soft studio light, shallow depth of field."
+  },
+  "stickers": {
+   "size": "1024x1024",
+   "prompt": "Top-down photograph of a white die-cut sticker sheet lying on a light grey desk, the sheet has six square stickers in a 3 by 2 grid, each sticker a flat solid pure magenta (#FF00FF) square with slightly rounded corners and a thin white border, generous space between them. A {accent} pencil beside the sheet. Soft daylight."
+  },
+  "lanyard": {
+   "size": "1024x1536",
+   "prompt": "Photograph of a plain white rectangular ID badge on a deep {primary} woven lanyard, worn by a person in a light grey sweater, framed at chest level (no face visible). On the upper half of the badge is one flat solid pure magenta (#FF00FF) square. Soft office daylight, shallow depth of field."
+  },
+  "umbrella": {
+   "size": "1024x1536",
+   "prompt": "Photograph of an open deep {primary} umbrella held by a person walking on a wet city pavement, seen from behind and slightly above, the umbrella canopy filling the upper half of the frame. On one flat canopy panel facing the camera is one flat solid pure magenta (#FF00FF) square printed area. Soft overcast light, gentle rain reflections."
+  },
+  "pack-box": {
+   "size": "1536x1024",
+   "prompt": "Photograph of a closed plain white corrugated shipping box on a light grey floor, three-quarter view from above. On the box top is one flat solid pure magenta (#FF00FF) square printed area in the top-left area of the lid, and a separate long straight band of flat solid pure magenta (#FF00FF) packing tape running across the centre of the lid from front edge to back edge. The two magenta shapes do not touch. Soft daylight."
+  },
+  "pack-tissue": {
+   "size": "1536x1024",
+   "prompt": "Top-down photograph of an open plain white gift box on a light oak table. Inside the box, lying flat and filling the box opening, is one flat rectangular sheet of tissue paper that is solid pure magenta (#FF00FF), smooth and flat with crisp straight edges. A folded deep {primary} t-shirt corner peeks out at one side of the box, not covering the magenta sheet. Soft daylight."
+  },
+  "pack-hangtag": {
+   "size": "1024x1536",
+   "prompt": "Close-up photograph of a rectangular heavy card hang tag attached with a thin {primary} string to the sleeve of a folded white cotton t-shirt on a light grey surface. The face of the hang tag is one flat solid pure magenta (#FF00FF) rectangle with crisp edges. Soft daylight, shallow depth of field."
+  },
+  "pack-necklabel": {
+   "size": "1536x1024",
+   "prompt": "Close-up photograph looking into the inside back neck of a deep {primary} t-shirt laid flat, showing the inner collar. Sewn just below the collar seam is one small rectangular woven label that is flat solid pure magenta (#FF00FF). Soft daylight, fine knit texture."
+  },
+  "wm-photo": {
+   "size": "1536x1024",
+   "prompt": "Calm abstract studio photograph: soft folds of light grey and pale {primary}-tinted linen fabric draped on a table, gentle window light, muted premium tones, plenty of quiet even area in the lower right corner. No magenta anywhere in this image.",
+   "rule": "Photorealistic, calm, premium. There is no text, no logo, no lettering, no numbers and no symbols anywhere in the image."
+  },
+  "int-reception": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a calm modern office reception: a smooth deep {primary} painted feature wall behind a white solid-surface reception desk with a light oak top, warm indirect lighting, polished pale concrete floor. Centred on the {primary} wall above the desk is one large flat solid pure magenta (#FF00FF) square, about one third of the wall height, seen straight on. Nothing else on the wall."
+  },
+  "int-entrance": {
+   "size": "1024x1536",
+   "prompt": "Architectural photograph of a frameless glass entrance door to a modern office, seen straight on from the outside corridor, the bright white interior visible through the clear glass. On the glass door at eye level, centred, is one flat solid pure magenta (#FF00FF) square, about one quarter of the door width. Brushed steel pull handle. Soft daylight."
+  },
+  "int-meeting": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a glass-walled meeting room in a modern office, seen from the open office outside, white walls, light oak table and {primary} chairs inside. Across the full width of the clear glass partition at about 1.2 m height runs one straight horizontal band of flat solid pure magenta (#FF00FF), about 20 cm tall, crisp edges, seen almost straight on. Soft daylight."
+  },
+  "int-feature": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of an open-plan office workspace with white desks and light oak details. One large wall is painted deep {primary}; on it is one large flat solid pure magenta (#FF00FF) rectangle that touches the right edge and bottom edge of the wall and covers about 40 percent of the wall. In front, a single {accent} lounge chair as the only {accent} object; all other furniture white, oak and grey. Soft daylight."
+  },
+  "int-doorsign": {
+   "size": "1024x1536",
+   "prompt": "Architectural interior photograph of a white office corridor with a light oak door, seen at an angle. Mounted on the wall beside the door at eye level is one flat solid pure magenta (#FF00FF) rectangular sign plate, landscape, about 30 cm wide and 15 cm tall. Soft even lighting, minimal."
+  },
+  "int-directional": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a bright white office corridor junction, seen straight on. Mounted flat on the end wall at eye level is one wide flat solid pure magenta (#FF00FF) rectangular directional sign panel, landscape, about 90 cm wide and 45 cm tall. Pale concrete floor, oak skirting. Soft even light."
+  },
+  "int-floor": {
+   "size": "1024x1536",
+   "prompt": "Architectural interior photograph of a stair landing in a modern office building with white walls and a pale concrete stair. On the white wall facing the landing is one large flat solid pure magenta (#FF00FF) square panel, about 1 m wide, seen straight on. A slim {accent} painted steel handrail runs along the stair. Soft daylight."
+  },
+  "int-cafe": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a small office café corner: white counter with light oak top, a coffee machine, open shelves. On the counter stand three plain white ceramic mugs, each with one small flat solid pure magenta (#FF00FF) square printed on the side facing the camera. Mounted on the white wall above the counter is one flat solid pure magenta (#FF00FF) portrait rectangular menu board, about 60 by 90 cm. Soft daylight."
+  },
+  "lounge-sofa": {
+   "size": "1536x1024",
+   "prompt": "Interior photograph of a modern office lounge: a deep {primary} wool three-seat sofa against a white wall, light oak floor, side table. On the sofa are two plain white cushions and one deep {primary} cushion; the {primary} cushion in the middle has one small flat solid pure magenta (#FF00FF) square in its centre, about 20 percent of the cushion width. Soft daylight, calm premium mood."
+  },
+  "lounge-rug": {
+   "size": "1536x1024",
+   "prompt": "Top-down architectural photograph of a large flat rectangular rug lying on a light oak floor in an office lounge, with the edges of a {primary} sofa and a round white coffee table at the frame edges. The entire rug surface is flat solid pure magenta (#FF00FF), a clean rectangle with crisp straight edges, nothing standing on it. Soft daylight."
+  },
+  "lounge-table": {
+   "size": "1536x1024",
+   "prompt": "Close-up interior photograph of a solid light oak coffee table top seen from above at a slight angle, a ceramic cup and a book on one side. Set into the wood near the corner is one small flat solid pure magenta (#FF00FF) square, about 12 percent of the frame width, flush with the surface. Soft daylight, visible wood grain."
+  },
+  "lounge-cushions": {
+   "size": "1024x1024",
+   "prompt": "Close-up photograph of three square throw cushions arranged on a light grey sofa: one plain white linen cushion, one deep {primary} linen cushion, and one plain white cushion in front that has one flat solid pure magenta (#FF00FF) square in its centre, about 35 percent of the cushion width. Soft daylight, linen texture."
+  },
+  "rest-doors": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of two adjacent white restroom doors in a modern office corridor, seen straight on, light oak door frames. On each door at eye level is one flat solid pure magenta (#FF00FF) square sign plate, about 15 cm wide. Pale concrete floor, soft even light."
+  },
+  "rest-mirror": {
+   "size": "1024x1536",
+   "prompt": "Interior photograph of a modern office restroom vanity: a large frameless rectangular mirror above a white stone basin with a brushed steel tap, {primary} tiled wall. In the lower right corner of the mirror is one small flat solid pure magenta (#FF00FF) square, about 8 percent of the mirror width. The mirror reflects a plain white wall only. Soft light."
+  },
+  "rest-tiles": {
+   "size": "1024x1536",
+   "prompt": "Interior photograph of a restroom wall tiled with small square deep {primary} tiles in the lower half and white tiles in the upper half, with one single horizontal line of {accent} tiles where they meet. A white wall-mounted soap dispenser hangs on the white tiles; its front label area is one flat solid pure magenta (#FF00FF) square. Soft light."
+  },
+  "rest-towels": {
+   "size": "1024x1024",
+   "prompt": "Close-up photograph of a neat stack of three folded white cotton hand towels on a white stone counter. The top towel has one small flat solid pure magenta (#FF00FF) square embroidered patch near its front edge, about 20 percent of the towel width. Soft daylight, terry texture."
+  },
+  "det-doormat": {
+   "size": "1536x1024",
+   "prompt": "Photograph looking down at a rectangular entrance doormat on a pale concrete floor just inside a glass office door. The whole top surface of the doormat is flat solid pure magenta (#FF00FF), crisp straight edges, with a thin dark grey rubber border around it. Soft daylight."
+  },
+  "det-acoustic": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a quiet office focus area with a white desk. On the wall behind it hangs one large flat rectangular felt acoustic panel that is flat solid pure magenta (#FF00FF), crisp straight edges, landscape, about 2 m wide. Soft daylight, light oak floor."
+  },
+  "det-lift": {
+   "size": "1024x1536",
+   "prompt": "Architectural interior photograph of a closed brushed stainless steel lift door in a white modern lobby, seen straight on. Centred on the lift door at eye level is one flat solid pure magenta (#FF00FF) square, about 25 percent of the door width. Pale stone floor, soft lighting."
+  },
+  "det-planter": {
+   "size": "1024x1536",
+   "prompt": "Interior photograph of a tall cylindrical matte white planter with a lush olive tree, standing on a pale concrete floor against a white wall. On the front of the planter, at its middle height, is one flat solid pure magenta (#FF00FF) square, about 30 percent of the planter width. Soft daylight."
+  },
+  "det-halo": {
+   "size": "1536x1024",
+   "prompt": "Architectural interior photograph of a dim, calm lobby wall painted deep {primary} with soft evening light. Centred on the wall is one flat solid pure magenta (#FF00FF) square, seen straight on, about 1.2 m wide. Nothing else on the wall, polished dark floor."
+  },
+  "det-hooks": {
+   "size": "1536x1024",
+   "prompt": "Interior photograph of a white wall with a row of four brushed steel coat hooks and a light grey wool coat hanging on one of them. Above the hooks, centred, is one small flat solid pure magenta (#FF00FF) square plaque, about 15 cm wide. Light oak bench below. Soft daylight."
+  },
+  "det-coasters": {
+   "size": "1536x1024",
+   "prompt": "Top-down photograph of a light oak café table with two white ceramic coffee cups on two square coasters. Each coaster is flat solid pure magenta (#FF00FF) with crisp edges, and the cups stand on the edge of each coaster so most of the coaster is visible. Soft daylight."
+  },
+  "img-workspace": {
+   "size": "1536x1024",
+   "prompt": "Calm editorial photograph of a bright modern workspace: white desk, light oak, a {primary} notebook, one small {accent} pencil as the only {accent} accent, natural window light, uncluttered. No magenta anywhere in this image.",
+   "rule": "Photorealistic, calm, premium. There is no text, no logo, no lettering, no numbers and no symbols anywhere in the image."
+  },
+  "img-architecture": {
+   "size": "1024x1536",
+   "prompt": "Editorial architecture photograph of a clean white building facade with deep {primary} window frames against a pale blue sky, strong geometric lines, soft morning light. No magenta anywhere in this image.",
+   "rule": "Photorealistic, calm, premium. There is no text, no logo, no lettering, no numbers and no symbols anywhere in the image."
+  },
+  "img-people": {
+   "size": "1536x1024",
+   "prompt": "Editorial photograph of two people collaborating at a white table over sketches, framed from the shoulders down so no faces are visible, {primary} and white clothing, natural window light, calm and focused. No magenta anywhere in this image.",
+   "rule": "Photorealistic, calm, premium. There is no text, no logo, no lettering, no numbers and no symbols anywhere in the image."
+  },
+  "img-detail": {
+   "size": "1024x1024",
+   "prompt": "Close-up still-life photograph of {primary} linen fabric folded on white paper with soft natural shadow, minimal, premium, calm. No magenta anywhere in this image.",
+   "rule": "Photorealistic, calm, premium. There is no text, no logo, no lettering, no numbers and no symbols anywhere in the image."
+  }
+ }
+}
