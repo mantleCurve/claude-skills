@@ -18,7 +18,7 @@ import html, json, os, pathlib, re, shutil, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from brandlib import (Brand, Logos, config_path, rgb, cmyk, contrast, grade, mix, darken_to, is_dark, text_on,
-                      magick, chrome_shot, tool, svg_inner, viewbox)
+                      magick, chrome_shot, tool, svg_inner, viewbox, read_tokens, token_value, to_px)
 
 SKILL = pathlib.Path(__file__).resolve().parent.parent
 B = Brand(config_path())
@@ -193,33 +193,56 @@ def derive_themes():
     t = {"Light": theme(WHITE, INK if contrast(INK, WHITE) >= 7 else "#111111", MIST, P, False),
          "Dark": theme(dark_bg, OFF, mix(dark_bg, "#FFFFFF", .07), mix(P, "#FFFFFF", .7), True),
          "Black": theme("#000000", OFF, "#111111", mix(P, "#FFFFFF", .7), True)}
-    ds = B.c.get("design_system") or {}
-    # optional: values read from an existing site's token file override the derived ones
-    if ds.get("tokens_css") and B.p(ds["tokens_css"]).exists():
-        tok = B.p(ds["tokens_css"]).read_text()
-        for tname, sel in (ds.get("themes") or {"Light": ":root"}).items():
-            m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", tok)
-            if not m:
-                continue
-            vals = dict(re.findall(r"--([\w-]+):\s*([^;]+);", m.group(1)))
-            base = dict(t.get(tname, t["Light"]))
-            for role, var in (ds.get("map") or {}).items():
-                v = vals.get(var.lstrip("-"))
-                if v and v.strip().startswith("#"):
-                    base[role] = v.split()[0].upper()
-            t[tname] = base
     return t
 
 
-THEMES = derive_themes()
+TOKENS = read_tokens(B)          # {} unless design_system.tokens_css / tokens_json is set
+IMPORTED = {}                    # theme -> role -> token name, for the verify data attributes
+
+
+def import_themes(derived):
+    """Themes of an existing design system: derived values as the base, mapped roles from the tokens."""
+    if not TOKENS:
+        return derived
+    rmap = (B.c.get("design_system") or {}).get("map") or {}
+    out = {}
+    for tname, vals in TOKENS.items():
+        low = tname.lower()
+        base = dict(derived["Black"] if "black" in low else derived["Dark"] if ("dark" in low or "night" in low) else derived["Light"])
+        IMPORTED[tname] = {}
+        for role, var in rmap.items():
+            v = vals.get(var.lstrip("-"))
+            if v and re.fullmatch(r"#[0-9a-fA-F]{3,8}", v.strip()):
+                base[role] = v.strip().upper(); IMPORTED[tname][role] = var.lstrip("-")
+        out[tname] = base
+    return out
+
+
+THEMES = import_themes(derive_themes())
 RADIUS = (B.c.get("ui") or {}).get("radius", 4)
-TYPE_SCALE = B.c.get("type_scale") or [
+TYPE_SCALE = (B.c.get("design_system") or {}).get("type_scale") or B.c.get("type_scale") or [
     ["Display", 56, 1.05, 700, "-0.015em", "Big words, short lines"], ["h1 page title", 40, 1.15, 700, "-0.01em", "Page title"],
     ["h2 section", 32, 1.2, 700, "-0.005em", "Section heading"], ["h3 sub-section", 25, 1.25, 700, "0", "Sub-section heading"],
     ["h4 / action", 20, 1.3, 700, "0", "Card heading"], ["Lead", 19, 1.55, 400, "0.01em", "A lead paragraph introduces the page."],
     ["Body", 17, 1.55, 400, "0.01em", "Body text. Check look-alikes: Il1 O0 rn m"], ["Small, hints", 15, 1.55, 400, "0.01em", "Hints and meta. The floor for running text."],
     ["Button", 16, 1.25, 700, "0.02em", "Save changes"], ["Label", 15, 1.4, 700, "0.02em", "Email address"],
     ["Eyebrow, uppercase", 14, 1.4, 700, "0.08em", "SECTION LABEL"], ["Mono (code)", 16, 1.55, 400, "0", "--action: " + P + ";"]]
+
+
+TS_REFS = []   # per row: the token names used (size, line height, weight, tracking) or None
+
+
+def _resolve_scale():
+    base = TOKENS.get(next(iter(TOKENS))) if TOKENS else {}
+    rows = []
+    for name, size, lh, wgt, ls, sample in TYPE_SCALE:
+        ref = lambda r: (r[2:] if isinstance(r, str) and r.startswith("--") else r) if isinstance(r, str) and (r.startswith("--") or r in base) else None
+        TS_REFS.append([ref(size), ref(lh), ref(wgt), ref(ls)])
+        rows.append([name, to_px(token_value(base, size)), token_value(base, lh), token_value(base, wgt), token_value(base, ls), sample])
+    return rows
+
+
+TYPE_SCALE = _resolve_scale()
 
 
 def cs_vars(t):
@@ -611,9 +634,10 @@ SHOTS = B.p(DS["screenshots_dir"]) if DS.get("screenshots_dir") else None
 @page("ui-type-scale", "Digital", ("Type", "Scale"))
 def _():
     lad = ""
-    for name, size, lh, wgt, ls, sample in TYPE_SCALE:
+    for (name, size, lh, wgt, ls, sample), refs in zip(TYPE_SCALE, TS_REFS):
         fam = MONO if "Mono" in name else SANS
-        lad += (f'<div style="display:grid;grid-template-columns:300px 1fr;align-items:baseline;border-bottom:1px solid #D5D8E2;padding:9px 0">'
+        data = "".join(f' data-{k}-token="{r}" data-{k}="{html.escape(str(v))}"' for k, r, v in zip(("size", "lh", "weight", "ls"), refs, (size, lh, wgt, ls)) if r)
+        lad += (f'<div class="ts-row"{data} style="display:grid;grid-template-columns:300px 1fr;align-items:baseline;border-bottom:1px solid #D5D8E2;padding:9px 0">'
                 f'<div style="font-size:13px;line-height:1.35"><b style="font-weight:500">{name}</b><br><span class="mono" style="color:#555">{size:g} px · {lh} · {wgt} · {ls}</span></div>'
                 f'<div style="font-family:{fam};font-size:{size}px;line-height:{lh};font-weight:{wgt};letter-spacing:{ls};color:#111;white-space:nowrap;overflow:hidden">{html.escape(sample)}</div></div>')
     return tile(0, 0, PW, PH, f'<div style="position:absolute;left:36px;right:36px;top:24px;border-top:2px solid #111">{lad}</div>', WHITE, "hair")
@@ -632,7 +656,9 @@ def _():
         t = THEMES[name]; rows = ""
         for k, lab, against in ROLE_LABELS:
             r = f"{contrast(t[k], t[against]):.2f} {grade(contrast(t[k], t[against]))}" if against else ""
-            rows += (f'<div style="display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(128,128,128,.25)">'
+            tokn = IMPORTED.get(name, {}).get(k)
+            data = f' data-theme="{name}" data-role="{k}" data-token="{tokn}" data-hex="{t[k]}"' if tokn else ""
+            rows += (f'<div class="tok-row"{data} style="display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(128,128,128,.25)">'
                      f'<span style="width:26px;height:26px;background:{t[k]};box-shadow:0 0 0 1px rgba(128,128,128,.5)"></span>'
                      f'<span style="font-size:12.5px;line-height:1.2">{lab}<br><span class="mono" style="opacity:.8">{t[k]}</span></span><span class="mono" style="font-size:12px">{r}</span></div>')
         out += tile(i * (cw3 + GUT), 0, cw3, PH, f'<div style="position:absolute;left:18px;right:18px;top:18px;color:{t["fg"]}"><div style="font-size:20px;font-weight:700;margin-bottom:8px">{name}</div>{rows}</div>', t["bg"], "hair")

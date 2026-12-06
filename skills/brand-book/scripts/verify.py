@@ -98,6 +98,76 @@ if wa is not None:
 else:
     report(False, "watermark exports missing: run render_assets.py")
 
+# 3d. design-system import: values on the Digital pages equal the token files (parsed here independently)
+DS = B.c.get("design_system") or {}
+if DS.get("tokens_css") or DS.get("tokens_json"):
+    def css_vars(css, sel):
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        i = css.find(sel + "{") if sel + "{" in css else css.find(sel + " {")
+        while i > 0 and css[i - 1] not in "}\n\t ":   # the selector must start a rule
+            i = css.find(sel, i + 1)
+        if i < 0:
+            return None
+        body = css[css.index("{", i) + 1: css.index("}", i)]
+        return {k.strip(): v.strip() for k, v in (d.split(":", 1) for d in body.split(";") if d.strip().startswith("--"))}
+    def jflat(o, path=""):
+        if isinstance(o, dict) and "$value" in o:
+            return {path: str(o["$value"])}
+        return {k2: v2 for k, v in (o.items() if isinstance(o, dict) else []) if not k.startswith("$") for k2, v2 in jflat(v, f"{path}.{k}" if path else k).items()}
+    css = B.p(DS["tokens_css"]).read_text() if DS.get("tokens_css") else ""
+    js = jflat(json.loads(B.p(DS["tokens_json"]).read_text())) if DS.get("tokens_json") else {}
+    pre = DS.get("prefix", "")
+    themes = {k: (v if isinstance(v, dict) else {"css": v}) for k, v in (DS.get("themes") or {"Light": {"css": ":root"}}).items()}
+    root = {k[2:]: v for k, v in (css_vars(css, ":root") or {}).items()} if css else {}
+    def expected(theme, name):
+        sel = themes[theme]
+        v = None
+        if sel.get("json"):
+            v = js.get(f"color.{sel['json']}.{name[len(pre):]}") if name.startswith(pre) else None
+        if name in js:
+            v = js[name]
+        if css:
+            if name in root:
+                v = root[name]
+            blk = css_vars(css, sel["css"]) if sel.get("css") else None
+            if blk and "--" + name in blk:
+                v = blk["--" + name]
+        return v
+    src = page_src("ui-colour") or ""
+    rows = re.findall(r'data-theme="([^"]+)" data-role="([\w-]+)" data-token="([^"]+)" data-hex="(#\w+)"[^>]*>(.*?)</div>', src, re.S)
+    want = {(t, r) for t in themes for r in (DS.get("map") or {})}
+    got = {(t, r) for t, r, _, _, _ in rows}
+    bad = [(t, r, tok, hx, expected(t, tok)) for t, r, tok, hx, inner in rows
+           if (expected(t, tok) or "").lower() != hx.lower() or hx not in inner]
+    report(rows and not bad and want <= got,
+           f"ui-colour: {len(rows)} token values on the page equal the token files ({len(want - got)} mapped roles missing)" + (f"; mismatches {bad[:4]}" if bad else ""))
+    for t, r, tok, hx, _ in rows:
+        if (t, r) in (("Black", "bg"), ("Black", "fg"), ("Light", "alert-fill")):
+            print(f"     {t} {r} = {hx} (token {tok} = {expected(t, tok)})")
+    ts = page_src("ui-type-scale") or ""
+    first = next(iter(themes))
+    num = lambda v: re.sub(r"^0\.", ".", ("%g" % float(re.sub(r"rem|px|em", "", v)))) if re.fullmatch(r"-?[\d.]+(rem|px|em)?", str(v).strip()) else str(v).strip()
+    checked, wrong = 0, []
+    for attrs in re.findall(r'class="ts-row"([^>]*)', ts):
+        a = dict(re.findall(r'data-([\w-]+)="([^"]*)"', attrs))
+        for k in ("size", "lh", "weight", "ls"):
+            if k + "-token" in a:
+                exp = expected(first, a[k + "-token"])
+                if exp is None:
+                    wrong.append((k, a[k + "-token"], "missing")); continue
+                if k == "size":
+                    exp_px = float(exp[:-3]) * 16 if exp.endswith("rem") else float(exp.rstrip("px"))
+                    ok = abs(float(a[k]) - exp_px) < 0.01
+                else:
+                    ok = num(a[k]) == num(exp)
+                checked += 1
+                if not ok:
+                    wrong.append((k, a[k + "-token"], a[k], exp))
+    report(checked > 0 and not wrong, f"ui-type-scale: {checked} token values on the page equal the token files" + (f"; mismatches {wrong[:4]}" if wrong else ""))
+    body = re.search(r'class="ts-row"[^>]*data-size-token="[^"]*body"[^>]*', ts)
+    if body:
+        print("     body row:", " ".join(f"{k}={v}" for k, v in re.findall(r'data-(size|lh|weight|ls)="([^"]*)"', body.group(0))))
+
 # 4. palette: on identity / colour pages every solid vivid pixel is a brand colour
 pal = [hexbgr(c["hex"]) for c in B.colours] + [hexbgr(B.on_dark), hexbgr(B.ink)]
 for q in pages:

@@ -52,10 +52,23 @@ to brand.json.
  "scope": "full",
  "out": "brand-book",
  "copy": "copy.json", "placements": "placements.json", "scenes": "scenes.json", "scenes_dir": "scenes",
- "design_system": {"tokens_css": "...", "themes": {"Light": ":root"}, "map": {"bg": "--color-bg"},
+ "design_system": {"tokens_css": "site/tokens.css", "tokens_json": "site/tokens.json", "prefix": "ds-",
+                   "themes": {"Light": {"css": ":root", "json": "light"}, "Dark": {"css": ":root[data-theme=\"dark\"]", "json": "dark"}},
+                   "map": {"bg": "ds-bg", "fg": "ds-fg", "action": "ds-action", "alert-fill": "ds-alert-fill"},
+                   "type_scale": [["Body", "--ds-fs-body", "--ds-lh-body", "font.weight.regular", "--ds-track-body", "Sample"]],
                    "url": "http://127.0.0.1:8000/", "shots": [], "components": [], "screenshots_dir": "ui", "website_png": "..."}
 }
 ```
+
+**Optional: an existing design system.** Without `design_system`, the Digital pages are generated
+from the brand colours. With `tokens_css` and/or `tokens_json`, the build reads the real tokens:
+- `:root` is the base of every theme, and each theme selector overrides it. The CSS file wins over
+  the JSON where both define a name.
+- `map` sends page roles (`bg fg fg2 panel line action action-h on-action accent alert-fill on-alert
+  alert-text ok focus focus-ink`) to token names.
+- `type_scale` cells may be token references: `--css-var` or a JSON path such as `font.size.body`.
+- Every imported value is tagged in the page HTML. `verify.py` parses the token files independently
+  and fails if any value on the page differs.
 
 Only `name`, `colours`, `logo.mark` and `fonts` are needed. `roles.accent_text` (a darker accent for
 fills that carry text) is computed when white text on the accent fails 4.5:1.
@@ -181,6 +194,7 @@ rather than from throwaway copies.
   - the pattern is complete marks at one size, none cut by the panel edge;
   - logos on the rendered pages match the master PNG (shape IoU > 0.97, colour diff < 4);
   - the wordmark accent is the right colour;
+  - with a design system configured, every colour and type value on the Digital pages equals the token files;
   - the watermark exports have the right size, opacity and single colour;
   - identity and colour pages contain only brand colours;
   - no magenta is left in any composite or on any rendered page;

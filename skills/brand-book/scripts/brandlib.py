@@ -296,3 +296,87 @@ def resolve_logo(b: Brand, logos: Logos, name):
     if p and p.exists():
         return p
     raise SystemExit(f"logo not found: {name}")
+
+
+# ----------------------------------------------------------------------------------------- design-system tokens
+def _strip_css_comments(s):
+    return re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+
+
+def _css_block(css, selector):
+    """Declarations of the rule whose selector is exactly `selector` (comments stripped)."""
+    m = re.search(r"(?:^|[}\s])" + re.escape(selector) + r"\s*\{([^}]*)\}", css)
+    return dict((k, v.strip()) for k, v in re.findall(r"--([\w-]+)\s*:\s*([^;]+);", m.group(1))) if m else None
+
+
+def _flatten_json(o, path=""):
+    out = {}
+    if isinstance(o, dict):
+        if "$value" in o:
+            v = o["$value"]
+            out[path] = ", ".join(map(str, v)) if isinstance(v, list) else str(v)
+            return out
+        for k, v in o.items():
+            if not k.startswith("$"):
+                out.update(_flatten_json(v, f"{path}.{k}" if path else k))
+    return out
+
+
+def read_tokens(b):
+    """Tokens of an existing design system, per theme: {theme: {name: value}}.
+
+    brand.json design_system:
+      tokens_css   path to a CSS file with custom properties; ":root{...}" is the base of every theme
+      tokens_json  path to W3C-style tokens (color.<theme>.<role>.$value, font.size.body.$value, ...)
+      prefix       CSS variable prefix shared by both files, e.g. "ds-" (JSON colour roles get it added)
+      themes       {"Light": {"css": ":root", "json": "light"}, "Black": {"css": ":root[data-theme=\"black\"]", "json": "black"}}
+    Names: CSS variables without "--" ("ds-fs-body"), JSON paths with dots ("font.size.body").
+    The CSS file wins where both define the same name. Returns {} when no token file is configured.
+    """
+    ds = b.c.get("design_system") or {}
+    jp, cp = b.p(ds.get("tokens_json")) if ds.get("tokens_json") else None, b.p(ds.get("tokens_css")) if ds.get("tokens_css") else None
+    if not ((jp and jp.exists()) or (cp and cp.exists())):
+        return {}
+    prefix = ds.get("prefix", "")
+    themes = {k: (v if isinstance(v, dict) else {"css": v}) for k, v in (ds.get("themes") or {"Light": {"css": ":root"}}).items()}
+    base, per = {}, {t: {} for t in themes}
+    if jp and jp.exists():
+        flat = _flatten_json(json.loads(jp.read_text()))
+        base.update({k: v for k, v in flat.items() if not k.startswith("color.")})
+        for t, sel in themes.items():
+            if sel.get("json"):
+                pre = f"color.{sel['json']}."
+                per[t].update({prefix + k[len(pre):]: v for k, v in flat.items() if k.startswith(pre)})
+    if cp and cp.exists():
+        css = _strip_css_comments(cp.read_text())
+        base.update(_css_block(css, ":root") or {})
+        for t, sel in themes.items():
+            if sel.get("css"):
+                blk = _css_block(css, sel["css"])
+                if blk is None:
+                    raise SystemExit(f"design_system.themes.{t}: selector {sel['css']!r} not found in {cp.name}")
+                per[t].update(blk)
+    return {t: {**base, **per[t]} for t in themes}
+
+
+def token_value(vals, ref):
+    """Resolve a reference: '--ds-fs-body' / 'ds-fs-body' / 'font.size.body', or a literal (returned as is)."""
+    if isinstance(ref, (int, float)):
+        return ref
+    key = ref[2:] if ref.startswith("--") else ref
+    if ref.startswith("--") or key in vals:
+        if key not in vals:
+            raise SystemExit(f"token {ref} not found in the design-system files")
+        v = vals[key]
+        m = re.fullmatch(r"var\(--([\w-]+)\)", v.strip())
+        return token_value(vals, "--" + m.group(1)) if m else v
+    return ref
+
+
+def to_px(v):
+    v = str(v).strip()
+    if v.endswith("rem"):
+        return round(float(v[:-3]) * 16, 2)
+    if v.endswith("px"):
+        return float(v[:-2])
+    return float(v)
