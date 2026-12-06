@@ -91,11 +91,13 @@ subprocess.run([chrome(), "--headless=new", f"--user-data-dir={PROF}", "--disabl
                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
 M = magick()
 mw = round(2480 * frac)
-subprocess.run([M, str(LG.png("mark_mono")), "-trim", "+repage", "-resize", f"{mw}x", "-channel", "A", "-evaluate", "multiply", str(op_a4), "+channel",
+subprocess.run([M, str(LG.png("mark_mono")), "-trim", "+repage", "-resize", f"{mw}x", "-clamp", "-channel", "A", "-evaluate", "multiply", str(op_a4), "+channel",
                 "(", "-size", "2480x3508", "xc:white", ")", "+swap", "-gravity", "center", "-composite",
                 "-units", "PixelsPerInch", "-density", "300", str(WM / "watermark-a4.png")], check=True)
-for col, key in (("white", "mark_mono_white"), ("primary", "mark_mono")):
-    subprocess.run([M, str(LG.png(key)), "-trim", "+repage", "-resize", "1200x", "-channel", "A", "-evaluate", "multiply", str(op_corner), "+channel",
+for col, key, hx in (("white", "mark_mono_white", "#FFFFFF"), ("primary", "mark_mono", B.primary)):
+    # resize, then set every pixel's RGB to the one colour (alpha carries the master's shape)
+    subprocess.run([M, str(LG.png(key)), "-trim", "+repage", "-resize", "1200x", "-clamp",
+                    "-channel", "RGB", "-fill", hx, "-colorize", "100", "+channel", "-channel", "A", "-evaluate", "multiply", str(op_corner), "+channel",
                     str(WM / f"watermark-corner-{col}.png")], check=True)
 (WM / "README.txt").write_text(f"""{B.name} watermark files
 

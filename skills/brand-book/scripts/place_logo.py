@@ -3,7 +3,7 @@
 #   uv run --with opencv-python-headless --with numpy scripts/place_logo.py brand.json [scene ...]
 # Reads <scenes_dir>/<scene>.png + placements.json (path in brand.json "placements"), writes
 # <out>/src/composites/<name>.png and prints one check line per scene (regions found, magenta left,
-# logo overlap IoU per region).
+# logo overlap per region (1 px tolerant, 1.0 = exact shape)).
 #
 # The logo is never redrawn: a master PNG (rendered from the master SVG, or a single-colour copy whose
 # alpha is the master's) is scaled uniformly (aspect kept) and perspective-warped into the region.
@@ -306,7 +306,10 @@ def place(scene, contour, rule, mask_all):
             det = (np.abs(scene.astype(np.float32) - before).max(2) > 40) & (grown > 0)
             if finish in ("embroidery", "woven", "halo", "dimensional"):   # shadow/glow pixels lie outside the shape by design
                 det &= cv2.dilate(ref.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
-            iou = (det & ref).sum() / max((det | ref).sum(), 1)
+            # boundary-tolerant overlap (1 px): plain IoU punishes anti-aliased edges on small logos
+            k3 = np.ones((3, 3), np.uint8)
+            ref_d = cv2.dilate(ref.astype(np.uint8), k3) > 0; det_d = cv2.dilate(det.astype(np.uint8), k3) > 0
+            iou = min((det & ref_d).sum() / max(det.sum(), 1), (ref & det_d).sum() / max(ref.sum(), 1))
     if grain_add is not None:   # the cloth/paper texture runs through the print as well
         gy, gx, grain = grain_add
         scene[gy, gx] = np.clip(scene[gy, gx].astype(np.float32) + grain * rule.get("grain", 0.9), 0, 255).astype(np.uint8)
@@ -362,9 +365,9 @@ def run(name):
     b, g, r = [scene[..., i].astype(int) for i in range(3)]
     left = int(((r > 170) & (b > 170) & (g < 110)).sum())
     cv2.imwrite(str(OUT / f"{name}.png"), scene)
-    ok = left == 0 and len(contours) > 0 and (not ious or min(ious) > 0.85)
+    ok = left == 0 and len(contours) > 0 and (not ious or min(ious) > 0.93)
     print(f"{'OK' if ok else 'CHECK'} {name}: regions={len(contours)} magenta_left={left} "
-          f"min_IoU={'-' if not ious else f'{min(ious):.3f}'}")
+          f"min_overlap={'-' if not ious else f'{min(ious):.3f}'}")
     return ok
 
 

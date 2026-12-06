@@ -118,6 +118,15 @@ for f in sorted((SRC / "composites").glob("*.png")):
     n = int(((r > 170) & (b > 170) & (g < 110)).sum())
     report(n == 0, f"{f.name}: magenta pixels left = {n}")
 
+# 5b. rendered pages: no placeholder magenta anywhere (catches raw scenes used by mistake)
+for q in pages:
+    im = cv2.imread(str(PG / f"{q['file']}.png"))
+    if im is None:
+        continue
+    im = im.astype(int); b, g, r = im[..., 0], im[..., 1], im[..., 2]
+    n = int(((r > 200) & (b > 200) & (g < 80)).sum())
+    report(n < 30, f"{q['file']}: no placeholder magenta on the page ({n} px)")
+
 # 6. completeness: every page rendered, no TODO / MISSING markers in the HTML
 for q in pages:
     s = (SRC / f"{q['file']}.html").read_text()

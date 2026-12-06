@@ -141,6 +141,19 @@ def photo_src(f):
     return f"composites/{f}.png", p
 
 
+def busy_photo():
+    """A finished photo for the 'busy photo' misuse tile. Never a raw scene: those may still hold the
+    magenta placeholder. Order: copy.json logo-misuse.photo, imagery photos, any composite, a pattern."""
+    cands = [COPY.get("logo-misuse", {}).get("photo")] + [it[0] for it in COPY.get("imagery", {}).get("photos", [])]
+    cands += sorted(f.stem for f in (SRC / "composites").glob("*.png") if not f.stem.endswith("-panel"))
+    for c in cands:
+        if c:
+            s, real = photo_src(c)
+            if real.exists():
+                return f'<img class="fit" src="{s}">'
+    return '<div style="position:absolute;inset:0;background:repeating-linear-gradient(35deg,#8a7a6a 0 9px,#c9b8a0 9px 15px,#556 15px 22px)"></div>'
+
+
 def photo_grid(items, cols, rows=None):
     rows = rows or -(-len(items) // cols)
     w = (PW - (cols - 1) * GUT) / cols
@@ -391,7 +404,7 @@ def _():
     accent_el = re.compile(r'<(path|rect|circle|ellipse|polygon|polyline|line)\b[^>]*' + re.escape(ACC) + r'[^>]*/>', re.I)
     M = lambda **k: LG.inline("mark", **k)
     off1, off2 = "#2A9D8F", "#F4A261"
-    tiles = [("Don't stretch or squash", mis(f'<g transform="scale(1.45 0.7)">{M()}</g>')),
+    tiles = [("Don't stretch or squash", mis(f'<g style="transform:scale(1.35,.7);transform-origin:50% 50%;transform-box:fill-box">{M()}</g>')),
              ("Don't rotate", mis(f'<g style="transform:rotate(-18deg);transform-origin:50% 50%;transform-box:fill-box">{M()}</g>')),
              ("Don't use other colours", mis(M(swaps=[(P, off1), (ACC, off2)])))]
     if LG.accent_in_mark:
@@ -404,8 +417,7 @@ def _():
     tiles += [("Don't outline", mis(f'<g style="filter:none" class="ol">{M()}</g>', defs='<style>.ol *{fill:none!important;stroke:' + P + ';stroke-width:3px}</style>')),
               ("Don't add shadows or effects", mis(f'<g style="filter:drop-shadow(6px 8px 4px rgba(0,0,0,.45)) blur(.4px)">{M()}</g>')),
               ("Don't retype the name as the logo", f'<div style="position:absolute;left:0;right:0;top:80px;text-align:center;font:italic 700 40px Georgia,serif;color:{P}">{html.escape(B.name.split()[0])}</div>'),
-              ("Don't place on busy photos", (f'<img class="fit" src="{rel(next(iter(sorted(B.p(B.c.get("scenes_dir", "scenes")).glob("*.png")))))}">' if B.p(B.c.get("scenes_dir", "scenes")).exists() and any(B.p(B.c.get("scenes_dir", "scenes")).glob("*.png"))
-                                              else '<div style="position:absolute;inset:0;background:repeating-linear-gradient(35deg,#8a7a6a 0 9px,#c9b8a0 9px 15px,#556 15px 22px)"></div>') + logo("mark_on_dark", 50, 40, 130)),
+              ("Don't place on busy photos", busy_photo() + logo("mark_on_dark", 50, 40, 130)),
               ("Don't go below minimum size", logo("primary", 104, 100, 22)),
               ("Don't crowd it in a shape", f'<div style="position:absolute;left:45px;top:22px;width:150px;height:150px;border:8px solid {P};border-radius:50%"></div>' + logo("mark", 58, 97 - 62 * aspect("mark"), 124)),
               ("Don't use a low-contrast ground", f'<div style="position:absolute;inset:0 0 38px 0;background:{mix(P, "#FFFFFF", .25)}"></div>' + logo("mark", 50, 30, 130))]

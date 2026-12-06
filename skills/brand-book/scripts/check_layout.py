@@ -20,6 +20,7 @@ JS = """() => {
     if (R(t).height > lh * 2.2) out.push('title wraps to more than two lines'); }
   for (const e of document.querySelectorAll('.slide *')) {
     const r = R(e); if (r.right > 1922 || r.bottom > 1082) { if (e.closest('.tile')) continue; out.push('outside page: ' + e.tagName + '.' + e.className); }
+    if (e.closest('svg')) continue;   // SVG text has no meaningful scroll box
     if (!e.childNodes.length || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
     const cs = getComputedStyle(e);
     if ((cs.overflow === 'hidden' || cs.whiteSpace === 'nowrap') && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2) && e.clientWidth > 0)

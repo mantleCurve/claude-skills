@@ -136,7 +136,7 @@ every page with its number. `index.html` links each entry to its page. Template:
 
 ```
 scripts/render_assets.py brand.json      typeset signs/menu/restroom plates (real fonts + master mark) and watermark exports
-scripts/gen_scenes.py    brand.json      OPTIONAL: Codex image generation of photo scenes with magenta placeholders
+scripts/gen_scenes.py    brand.json      OPTIONAL: Codex image generation of photo scenes with magenta placeholders (--dry-run to preview)
 scripts/place_logo.py    brand.json      composite the real logo into every magenta region (uv + opencv)
 scripts/stationery_panel.py brand.json   extend the flat-lay backdrop to the panel aspect (never crop)
 scripts/capture_ui.py    brand.json      OPTIONAL: screenshots from an existing, locally running design-system site
@@ -156,7 +156,9 @@ rather than from throwaway copies.
    **a flat, solid pure magenta (#FF00FF) shape, no text, no logo, no lettering anywhere**. Use the
    `{primary} {accent}` placeholders for brand colours. Never ask the model to draw the logo.
 2. `gen_scenes.py` runs `codex exec --enable image_generation` (with stdin closed; otherwise it waits
-   on "Reading additional input from stdin"). It only generates scenes that are missing.
+   on "Reading additional input from stdin"). It only generates scenes that are missing. Run it with
+   `--dry-run` first: it prints every final prompt and command, flags unreplaced placeholders and
+   spends no quota.
 3. In `placements.json`, give each scene a rule per magenta region: a logo key (`mark`,
    `mark_on_dark`, `primary`, `primary_on_dark`, `*_mono`, `*_mono_white`) or a typeset sign PNG,
    plus fill, padding, alignment and finish (`print`, `embroidery`, `woven`, `engraved`, `etched`,
@@ -165,7 +167,8 @@ rather than from throwaway copies.
 4. `place_logo.py` finds each region and fits its quad. It repaints the surface with the surrounding
    light and texture, then perspective-warps the master PNG at uniform scale. Finishes only change
    light and colour inside or around the exact shape, never its outline. For each scene it prints
-   the regions found, the magenta left and the logo-overlap IoU.
+   the regions found, the magenta left and a logo overlap score (1 px tolerant, 1.0 = exact shape;
+   anything under 0.93 is flagged).
 5. Check every composite yourself: zero magenta, no AI lettering, no warped or cropped logo.
    Regenerate a scene if the model wrote text. If a photo is too narrow for the panel, extend the
    background instead of cropping.
@@ -180,7 +183,7 @@ rather than from throwaway copies.
   - the wordmark accent is the right colour;
   - the watermark exports have the right size, opacity and single colour;
   - identity and colour pages contain only brand colours;
-  - no magenta is left in any composite;
+  - no magenta is left in any composite or on any rendered page;
   - no TODO or MISSING markers remain, every page is rendered, and deck.pdf exists.
 - `check_layout.py` prints `LAYOUT OK`: no clipped text, body copy clear of the footer and counter,
   two-line titles, nothing past the page.
@@ -209,7 +212,7 @@ rather than from throwaway copies.
 
 ```
 <out>/
-  deck.pdf              the book (one 1920×1080 page per page, text and logo art vector)
+  deck.pdf              the book (one 1920×1080 page per page, text and logo art vector, photos as 1800 px JPEG)
   index.html            clickable contents + every page
   contact-sheet.png     all pages at a glance
   pages/NN-slug.png     page renders
